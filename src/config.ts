@@ -10,6 +10,8 @@ const parseOrigins = (raw: string | undefined): string[] => {
 };
 
 export const config = {
+  casBaseUrl: process.env.CAS_BASE_URL ?? "https://login.unt.edu/cas",
+  casServiceUrl: process.env.CAS_SERVICE_URL ?? "http://localhost:3000/auth/callback",
   corsAllowedOrigins: parseOrigins(process.env.CORS_ALLOWED_ORIGINS),
   dbPath: process.env.DB_PATH ?? "data/untangle.db",
   isProduction: process.env.NODE_ENV === "production",
