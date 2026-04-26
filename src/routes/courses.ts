@@ -15,8 +15,10 @@ router.get("/", (request, response) => {
       c.title,
       c.credits,
       s.id AS section_id,
+      s.instructor_id,
       s.section_code,
       s.instructor,
+      i.rmp_rating,
       s.days,
       s.start_time,
       s.end_time,
@@ -27,6 +29,7 @@ router.get("/", (request, response) => {
       s.term
     FROM courses c
     INNER JOIN sections s ON s.course_id = c.id
+    LEFT JOIN instructors i ON i.id = s.instructor_id
     WHERE 1 = 1
   `;
 
@@ -75,7 +78,15 @@ router.get("/:subject/:number", (request, response) => {
   }
 
   const sections = db
-    .prepare("SELECT * FROM sections WHERE course_id = ? ORDER BY section_code")
+    .prepare(`
+      SELECT
+        s.*,
+        i.rmp_rating
+      FROM sections s
+      LEFT JOIN instructors i ON i.id = s.instructor_id
+      WHERE s.course_id = ?
+      ORDER BY s.section_code
+    `)
     .all(course.id);
 
   response.json({ ...course, sections });
