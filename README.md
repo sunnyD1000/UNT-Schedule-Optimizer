@@ -9,6 +9,10 @@ TypeScript and Express backend for UNTangle. The service exposes course, auth, a
 
 ## Setup
 
+From the repo root, `bun run setup` and `bun run dev` will configure and run this backend automatically alongside the frontend.
+
+For backend-only development:
+
 1. Install dependencies:
    `bun install`
 2. Create a local env file:
@@ -18,7 +22,7 @@ TypeScript and Express backend for UNTangle. The service exposes course, auth, a
 4. Start the dev server:
    `bun run dev`
 
-The API defaults to `http://localhost:3001`.
+The API defaults to `http://localhost:3001`. The root dev script can move it to another local port automatically when `3001` is occupied.
 
 ## Scripts
 
@@ -55,6 +59,10 @@ See [.env.example](./.env.example) for the supported variables:
 - `GET /api/courses`
 - `GET /api/courses/subjects`
 - `GET /api/courses/:subject/:number`
+- `GET /api/grades/search`
+- `GET /api/grades/courses/:subject/:number`
+- `GET /api/grades/instructors/:id`
+- `GET /api/rmp?firstName=:firstName&lastName=:lastName`
 - `GET /api/schedules`
 - `POST /api/schedules`
 - `PUT /api/schedules/:id`
