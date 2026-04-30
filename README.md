@@ -4,28 +4,33 @@ TypeScript and Express backend for UNTangle. The service exposes course, auth, a
 
 ## Requirements
 
+- Bun 1.3.10
 - Node.js 20+
-- npm
 
 ## Setup
 
 1. Install dependencies:
-   `npm install`
+   `bun install`
 2. Create a local env file:
    `cp .env.example .env`
 3. Seed the local database:
-   `npm run seed`
+   `bun run seed`
 4. Start the dev server:
-   `npm run dev`
+   `bun run dev`
 
 The API defaults to `http://localhost:3001`.
 
 ## Scripts
 
-- `npm run build`: type-check and emit compiled files into `dist/`
-- `npm run dev`: run the API with file watching through `tsx`
-- `npm run seed`: build the local SQLite dataset from `data/compD.csv`
-- `npm run start`: run the compiled server from `dist/`
+- `bun run build`: type-check and emit compiled files into `dist/`
+- `bun run check`: type-check without emitting build output
+- `bun run dev`: run the API with file watching through `tsx`
+- `bun run seed`: build the local SQLite dataset from `data/compD.csv`
+- `bun run start`: run the compiled server from `dist/`
+
+## Bun Notes
+
+Bun is the package manager and script runner for this repo. The service itself still runs on the Node-compatible toolchain because `better-sqlite3` is not yet supported by the Bun runtime in Bun 1.3.10.
 
 ## Environment
 
